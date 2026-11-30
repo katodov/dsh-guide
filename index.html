@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваш первый ИИ-сотрудник: DeepSeek Harness и чем он отличается от чата</title>
+<meta name="description" content="Ваш первый ИИ-сотрудник — DeepSeek Harness: чем он отличается от чата, зачем платить за расход вместо подписки и что умеет. Установка, первое дело за полчаса и три правила.">
+<style>
+:root { --ink: #121212; --muted: #5c5c5c; --line: #e6e6e6; --accent: #4d6bfe; }
+* { box-sizing: border-box; }
+html { background: #fff; }
+body { margin: 0; background: #fff; color: var(--ink);
+  font: 16px/1.65 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+.layout { max-width: 1180px; margin: 0 auto; display: flex; gap: 44px; padding: 0 20px; }
+.toc { width: 260px; flex: 0 0 260px; position: sticky; top: 0; align-self: flex-start;
+  max-height: 100vh; overflow: auto; padding: 28px 0; }
+.toc h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.toc a { display: block; padding: 6px 8px; color: var(--muted); text-decoration: none;
+  border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; }
+.toc a b { color: var(--ink); font-weight: 600; margin-right: 6px; font-size: 12px; }
+.toc a:hover { color: var(--ink); background: #f6f6f7; }
+.content { flex: 1 1 auto; min-width: 0; max-width: 780px; padding: 28px 0 90px; }
+.content a { color: #1a4bd8; text-decoration: underline; text-underline-offset: 2px; }
+.content a:hover { color: #111; }
+code { background: #f2f2f4; border-radius: 4px; padding: 1px 5px; font-size: .92em; }
+pre code { background: none; padding: 0; }
+.tag-pill { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.hero h1 { font-size: clamp(26px, 4vw, 38px); line-height: 1.16; margin: 10px 0 10px; }
+.subtitle { font-size: 21px; line-height: 1.45; font-weight: 500; color: #222; margin: 0 0 14px; }
+.lead { font-size: 18px; color: #333; margin: 0; }
+.meta-row { display: flex; gap: 26px; flex-wrap: wrap; margin: 20px 0 0; padding-top: 16px;
+  border-top: 1px solid var(--line); }
+.meta-item .k { display: block; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--muted); }
+.meta-item .v { font-size: 14px; }
+section.pack-section { padding: 38px 0; border-bottom: 1px solid var(--line); }
+section.pack-section:last-of-type { border-bottom: 0; }
+.sec-tag { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+h2 { font-size: 25px; line-height: 1.22; margin: 8px 0 14px; }
+h3 { font-size: 18px; margin: 26px 0 10px; }
+p { margin: 0 0 12px; }
+ul { margin: 0 0 12px; padding-left: 22px; }
+li { margin-bottom: 6px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th { text-align: left; background: #f6f6f7; font-weight: 600; padding: 10px 14px;
+  border-bottom: 1px solid var(--line); }
+td { padding: 10px 14px; border-bottom: 1px solid #f1f1f1; vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+.callout { display: flex; gap: 12px; border: 1px solid var(--line); border-left: 3px solid #999;
+  border-radius: 12px; padding: 14px 16px; margin: 16px 0; background: #fafafa; }
+.callout--warning { border-left-color: #d9a300; background: #fffdf4; }
+.callout--info { border-left-color: var(--accent); background: #f6f8ff; }
+.callout .icon { flex: 0 0 22px; width: 22px; height: 22px; border-radius: 50%; background: #fff;
+  border: 1px solid var(--line); display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; }
+.callout .label { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 4px; }
+.callout p { margin: 0 0 8px; }
+.callout p:last-child { margin-bottom: 0; }
+.prompt-block { border: 1px solid var(--line); border-radius: 12px; margin: 16px 0; overflow: hidden; }
+pre { margin: 0; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6;
+  background: #fafafa; }
+code { font-family: ui-monospace, Consolas, "Courier New", monospace; }
+.ring { border: 1.5px solid var(--accent); border-radius: 14px; padding: 14px; margin: 18px 0; }
+.ring .vz-k { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.mp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+.mp-c { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.mp-c h4 { margin: 0 0 4px; font-size: 15px; }
+.mp-c p { margin: 0; font-size: 13px; color: var(--muted); }
+footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 13px; }
+.to-top { position: fixed; right: 26px; bottom: 26px; z-index: 50; width: 66px; height: 66px;
+  border-radius: 50%; background: #111; color: #fff; text-decoration: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; line-height: 1; border: 1px solid #111;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .18); }
+.to-top:hover { background: #333; border-color: #333; }
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .toc { position: static; width: auto; max-height: none; padding: 20px 0 0; }
+  .content { max-width: none; }
+}
+@media (max-width: 560px) {
+  .mp { grid-template-columns: 1fr; }
+  .to-top { right: 14px; bottom: 14px; width: 58px; height: 58px; font-size: 26px; }
+}
+</style>
+</head>
+<body id="top">
+<div class="layout">
+<nav class="toc">
+  <h2>Содержание</h2>
+  <a href="#likbez"><b>00</b> Чат советует, агент делает</a>
+  <a href="#chto-eto"><b>01</b> Что значит harness</a>
+  <a href="#chto-daet"><b>02</b> Что он умеет</a>
+  <a href="#kogda-ne-stoit"><b>03</b> Когда лучше не начинать</a>
+  <a href="#skolko-stoit"><b>04</b> Сколько это стоит</a>
+  <a href="#ustanovka"><b>05</b> Установка: где скачать и как поставить</a>
+  <a href="#pervoe-delo"><b>06</b> Первое дело за полчаса</a>
+  <a href="#pravila"><b>07</b> Три правила, чтобы не навредить</a>
+</nav>
+<main class="content">
+  <header class="hero">
+    <div class="tag-pill">Бесплатный разбор</div>
+    <h1>Ваш первый ИИ-сотрудник — DeepSeek Harness</h1>
+    <p class="subtitle">Первого ИИ-сотрудника вы создадите самостоятельно уже через пятнадцать минут.</p>
+    <p class="lead">Чем он отличается от чата, зачем платить за расход вместо подписки и что он умеет — коротко, без жаргона. Потом установка, первое дело за полчаса и три правила, без которых не стоит начинать.</p>
+    <div class="meta-row">
+      <div class="meta-item"><span class="k">Главное</span><span class="v">что умеет, установка, первая задача</span></div>
+      <div class="meta-item"><span class="k">На чтение</span><span class="v">15 минут</span></div>
+      <div class="meta-item"><span class="k">Первое дело</span><span class="v">30 минут</span></div>
+    </div>
+  </header>
+  <section class="pack-section" id="likbez">
+    <div class="sec-tag">00 · Ликбез</div>
+    <h2>Чат советует, агент делает</h2>
+
+<p>Чат вы уже пробовали: написали вопрос, получили текст, скопировали. Агент устроен иначе — вы даёте ему задачу, и он работает в ваших файлах, пока не получит результат. Разница не в уме, а в руках.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Чат</th>
+<th>Агент</th>
+</tr></thead>
+<tbody>
+<tr><td>ответ в окне, копируйте руками</td><td>готовый файл остаётся на диске</td></tr>
+<tr><td>вашу папку не видит</td><td>сам открывает файлы, ищет цифры, правит документ</td></tr>
+<tr><td>один ответ — дальше вы сами</td><td>план, шаги, проверка: доводит дело до конца</td></tr>
+<tr><td>каждый раз объяснять заново</td><td>работает в вашей папке и помнит её правила</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Агенты бывают разные. Иностранные берут подписку на месяц, DeepSeek Harness — по расходу:</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Агент</th>
+<th>Кто делает</th>
+<th>Сколько стоит</th>
+</tr></thead>
+<tbody>
+<tr><td>Claude Code</td><td>Anthropic</td><td>подписка, около 20 $ в месяц</td></tr>
+<tr><td>Codex</td><td>OpenAI</td><td>входит в подписку ChatGPT, от 20 $ в месяц</td></tr>
+<tr><td>Cursor</td><td>Cursor</td><td>подписка, около 20 $ в месяц</td></tr>
+<tr><td>DeepSeek Harness</td><td>DeepSeek</td><td>программа бесплатная, платите только за работу модели</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Почему вам подойдёт DeepSeek Harness</h3>
+<ul>
+  <li><strong>Без подписки.</strong> Платите за то, сколько модель проработала. Не работали неделю — не заплатили ничего.</li>
+  <li><strong>Дёшево на старте.</strong> Минимальное пополнение — 2 доллара или 10 юаней. Это разово; остаток остаётся на балансе.</li>
+  <li><strong>Оплата из России.</strong> Через Alipay, в том числе по QR-коду из российского банка, или обычной картой.</li>
+  <li><strong>Работает руками, а не только словами.</strong> Читает папку, меняет документы, считает, запускает проверки и показывает, что сделал.</li>
+</ul>
+
+<div class="callout callout--info">
+  <span class="icon">i</span>
+  <div class="body">
+    <span class="label">Коротко</span>
+    <p>Чат даёт совет, агент даёт готовую работу. Подписка не нужна: платите за расход, минимально — 2 доллара или 10 юаней. Дальше — что именно он делает и как поставить первое дело.</p>
+  </div>
+</div>
+
+<div class="callout callout--warning">
+  <span class="icon">!</span>
+  <div class="body">
+    <span class="label">Честно о минусах</span>
+    <p>Это бета-версия: выпуски предварительные, после обновления что-то может поменяться. Аудит безопасности не проводился — так пишет сама команда. Поэтому к настоящим документам агента допускают после раздела «Три правила», а не в первый час.</p>
+  </div>
+</div>
+  </section>
+
+  <section class="pack-section" id="chto-eto">
+    <div class="sec-tag">01 · Что это такое</div>
+    <h2>Что значит harness</h2>
+
+<p>Слово переводится как «упряжь». Модель — лошадь: думает и пишет. Harness — сбруя: даёт модели руки, чтобы она могла не только сказать, но и сделать. Открыть папку, прочитать документ, посчитать, сохранить результат.</p>
+<p>Отсюда вся разница: чат умеет говорить, агент умеет делать. Вы ставите задачу словами — он читает файлы, сводит цифры, правит и показывает, что изменил.</p>
+<p>Такой агент и есть ваш первый ИИ-сотрудник: он не устаёт, не просит зарплату и стоит рубли за конкретное дело.</p>
+
+<div class="ring"><div class="vz-k">из чего это состоит</div><div class="mp"><div class="mp-c on"><h4>Модель</h4><p>думает и пишет</p></div><div class="mp-c"><h4>Файлы и команды</h4><p>читает папку, запускает проверки</p></div><div class="mp-c"><h4>Доводит до конца</h4><p>план, шаги, память разговора</p></div></div></div>
+
+<p>Дальше — три задачи, на которых видно, зачем это вам уже сегодня.</p>
+  </section>
+
+  <section class="pack-section" id="chto-daet">
+    <div class="sec-tag">02 · Что даёт</div>
+    <h2>Что он умеет</h2>
+
+<p>Ниже — не «искусственный интеллект может всё», а конкретные дела, которые уже делаются. Первый столбец — тип дела (данные, документы, видео, графика, поиск, текст, расписание), чтобы быстро найти своё. В последнем — что нужно дать, чтобы получилось.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Тип</th>
+<th>Дело</th>
+<th>Что для этого нужно</th>
+</tr></thead>
+<tbody>
+<tr><td>Данные</td><td>Свести несколько выгрузок в один отчёт</td><td>сами файлы</td></tr>
+<tr><td>Документы</td><td>Прочитать договор и выписать риски</td><td>файл документа</td></tr>
+<tr><td>Сайт</td><td>Проверить сайт по шагам и записать, где сломалось</td><td>доступ к сайту</td></tr>
+<tr><td>Видео</td><td>Смонтировать ролик: убрать паузы и дубли, нарезать, наложить субтитры</td><td>исходники видео</td></tr>
+<tr><td>Видео</td><td>Сделать вставки и анимацию для ролика: титры, карточки, схемы</td><td>исходники и ваши правила стиля</td></tr>
+<tr><td>Графика</td><td>Сделать графику для поста: схему, карточку, обложку</td><td>правила стиля; это графика, а не фотографии</td></tr>
+<tr><td>Поиск</td><td>Собрать материал по теме в таблицу с источниками</td><td>доступ в интернет</td></tr>
+<tr><td>Поиск</td><td>Сравнить цены и ассортимент конкурентов</td><td>доступ в интернет</td></tr>
+<tr><td>Переписка</td><td>Разобрать переписку и выписать задачи и решения</td><td>файл переписки</td></tr>
+<tr><td>Отзывы</td><td>Разобрать отзывы клиентов и найти повторяющиеся жалобы</td><td>выгрузка отзывов</td></tr>
+<tr><td>Презентация</td><td>Собрать презентацию или документ по вашим цифрам</td><td>файлы данных и шаблон</td></tr>
+<tr><td>Текст</td><td>Написать письмо или предложение по образцу</td><td>образец и данные</td></tr>
+<tr><td>Текст</td><td>Перевести документ и сверить термины</td><td>файл</td></tr>
+<tr><td>Данные</td><td>Проверить таблицу на дубли и ошибки</td><td>файл</td></tr>
+<tr><td>Расписание</td><td>Следить за задачей по расписанию и присылать отчёт</td><td>настроенное расписание</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="callout callout--info">
+  <span class="icon">i</span>
+  <div class="body">
+    <span class="label">Про монтаж и графику</span>
+    <p>Видео он смонтирует, если дали исходники и объяснили правила: «убери паузы длиннее секунды, субтитры по центру». Анимацию и вставки нарисует кодом — это будет аккуратная графика, а не съёмка. Фотографии и кадры он не создаёт: берёт ваши.</p>
+  </div>
+</div>
+
+<h3>Три дела, которые окупаются за вечер</h3>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Задача</th>
+<th>Сейчас</th>
+<th>С агентом</th>
+<th>Что остаётся на выходе</th>
+</tr></thead>
+<tbody>
+<tr><td>Свести три выгрузки из учётной системы в один отчёт</td><td>два–три часа в Excel</td><td>15–20 минут и проверка цифр</td><td>один файл, где сходятся выручка, число заказов и средний чек</td></tr>
+<tr><td>Дочитать договор на сорок страниц и выписать риски</td><td>вечер</td><td>10 минут</td><td>список пунктов с цитатами, по которым можно спорить</td></tr>
+<tr><td>Понять, что сломалось на странице заказа</td><td>час и ещё передача разработчику</td><td>15 минут</td><td>отчёт: где именно ошибка и каким шагом её повторить</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Время в таблице — оценка, а не замер: у одного выйдет быстрее, у другого дольше. Первый раз всегда медленнее, потому что вы ещё не знаете, как формулировать. К третьему разу уходит заметно меньше.</p>
+
+<h3>Чего он не даёт</h3>
+<ul>
+  <li><strong>Не решает за вас.</strong> Решение и ответственность остаются на вас, агент готовит материал.</li>
+  <li><strong>Не знает ваш бизнес.</strong> Что не положили в файлы и не описали словами — того он не знает.</li>
+  <li><strong>Не всегда прав с первого раза.</strong> Ошибается уверенно, поэтому цифры и цитаты проверяются.</li>
+  <li><strong>Не работает сам.</strong> Пока не настроены правила и расписание, каждый запуск — ваш.</li>
+</ul>
+  </section>
+
+  <section class="pack-section" id="kogda-ne-stoit">
+    <div class="sec-tag">03 · Когда не стоит</div>
+    <h2>Когда лучше не начинать</h2>
+
+<p>Есть четыре ситуации, в которых агент сделает хуже, чем вы руками. Проверьте себя до установки — это честнее, чем узнать на своём документе.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Ситуация</th>
+<th>Что произойдёт</th>
+</tr></thead>
+<tbody>
+<tr><td>В папке чужие персональные данные, а согласия на обработку нет</td><td>данные уйдут в модель вместе с ответственностью</td></tr>
+<tr><td>Задача трогает деньги: счета, цены, платежи</td><td>одна незамеченная цифра обойдётся дороже сэкономленного времени</td></tr>
+<tr><td>Задача разовая, через неделю не повторится</td><td>время на настройку не окупится</td></tr>
+<tr><td>Нет своих файлов, на которых видно результат</td><td>нечем проверить: «получилось» не отличить от «показалось»</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Если хотя бы один пункт про вас — сначала порядок в данных и правила, потом агент. Это не отговорка: именно на этом люди обжигаются в первую неделю и больше не возвращаются.</p>
+  </section>
+
+  <section class="pack-section" id="skolko-stoit">
+    <div class="sec-tag">04 · Цена</div>
+    <h2>Сколько это стоит</h2>
+
+<p>Программа бесплатная. Платите только за работу модели — по токенам. Токен — это кусочек слова: по нему считают, сколько текста модель прочитала и написала.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Модель</th>
+<th>Новые токены</th>
+<th>Из кэша</th>
+<th>Ответ</th>
+</tr></thead>
+<tbody>
+<tr><td>DeepSeek V4.1 Flash</td><td>$0,30</td><td>$0,006</td><td>$1,20</td></tr>
+<tr><td>DeepSeek V4 Pro</td><td>$1,32</td><td>$0,044</td><td>$3,96</td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Цены — за миллион токенов. «Из кэша» — это повторное чтение того, что модель уже видела: в десятки раз дешевле нового. Поэтому в счёте важна не только цена, но и доля попаданий в кэш. Часы пик — время, когда DeepSeek дороже: по будням с 4 до 7 и с 9 до 13 по Москве, в остальное время и в выходные вдвое дешевле.</p>
+
+<p>Для сравнения: сессия на миллион токенов ввода при 95 % кэша и тридцати тысячах ответа стоила <strong>2,33 ₽ вне пика и 4,66 ₽ в пик</strong>. Замер 15 ноября 2026. Скорее всего, у вас объёмы меньше — проверьте на своём деле: сделайте одно и посмотрите счёт за него в личном кабинете.</p>
+
+<div class="callout callout--warning">
+  <span class="icon">!</span>
+  <div class="body">
+    <span class="label">Главное про деньги</span>
+    <p>Под программу держите отдельный ключ — это как пароль, только для программы, а не для вас, — и небольшой баланс с дневным лимитом. Ключ лежит на диске так, что агент технически может его прочитать. Утёк — сразу удалите в личном кабинете и создайте новый.</p>
+  </div>
+</div>
+  </section>
+
+  <section class="pack-section" id="ustanovka">
+    <div class="sec-tag">05 · Установка</div>
+    <h2>Установка: где скачать и как поставить</h2>
+
+<p>Скачайте с официального сайта свой вариант — он сам покажет файл под вашу систему. Прямые ссылки ниже; если для вашей системы файла нет, внизу дана команда для «Терминала» (на Mac это программа с таким названием).</p>
+
+<h3>Где скачать</h3>
+<div class="table-wrap">
+<table>
+<thead><tr>
+<th>Что</th>
+<th>Ссылка</th>
+</tr></thead>
+<tbody>
+<tr><td>Официальная страница программы</td><td><a href="https://deepseek.com/en/harness/">deepseek.com/en/harness</a></td></tr>
+<tr><td>Страница загрузки</td><td><a href="https://deepseek.com/en/download/">deepseek.com/en/download</a></td></tr>
+<tr><td>Mac на Apple Silicon (M1 и новее), macOS 13 или новее</td><td><a href="https://download.deepseek.com/desktop/dsh-latest-macos-arm64.dmg">dsh-latest-macos-arm64.dmg</a></td></tr>
+<tr><td>Windows, 64 бита</td><td><a href="https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe">dsh-latest-windows-x64.exe</a></td></tr>
+<tr><td>Исходный код и все выпуски</td><td><a href="https://github.com/deepseek-ai/deepseek-harness">github.com/deepseek-ai/deepseek-harness</a></td></tr>
+</tbody>
+</table>
+</div>
+
+<p>Слово <code>latest</code> в имени файла значит «самая свежая сборка, которую сайт отдаёт сейчас». Если новая версия что-то сломала, поставьте предыдущую из раздела Releases на GitHub: сборки с пометкой <code>rc</code> — стабильная ветка (0.2.2), с пометкой <code>alpha</code> — тестовая (0.2.3).</p>
+
+<h3>Какая модель и как проверить версию</h3>
+<p>По умолчанию программа работает на модели DeepSeek V4.1 Flash; другую модель выбирают в настройках. Версию сборки видно в терминале командой <code>dsh --version</code> — сначала включите команду в меню программы: «Manage dsh Command…» → Install. Все ссылки проверены 1 декабря 2026.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ваш компьютер</th><th>Что делать</th></tr></thead>
+<tbody>
+<tr><td>Mac M1 и новее</td><td>deepseek.com/en/harness → Download for macOS → перетащить в «Программы» → «Открыть» → войти по почте или добавить ключ.</td></tr>
+<tr><td>Windows, 64 бита</td><td>Тот же сайт → файл для 64-битной системы → установка без прав администратора → войти по почте или добавить ключ. Если ругается антивирус — см. продолжение.</td></tr>
+<tr><td>Mac на Intel, Linux</td><td>Нужна свежая 24-я ветка Node.js. В «Терминале» выполнить команду ниже; браузер откроется сам.</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3>Для Mac на Intel и Linux</h3>
+<div class="prompt-block">
+  <pre><code id="prompt-5">npx @deepseek-ai/dsh web</code></pre>
+</div>
+
+<h3>Отметьте шаги, когда пройдёте</h3>
+<ul>
+  <li>Скачал с deepseek.com, а не со стороннего сайта.</li>
+  <li>Программа установилась и открылась.</li>
+  <li>Вошёл по почте или добавил ключ — это как пароль для программы.</li>
+  <li>Выбрал рабочую папку — копию, а не оригинал.</li>
+  <li>Поменял язык на русский.</li>
+  <li>Вижу поле ввода и могу написать задачу.</li>
+</ul>
+
+<div class="callout callout--warning">
+  <span class="icon">!</span>
+  <div class="body">
+    <span class="label">Три настройки, которые стоит сделать сразу</span>
+    <p>Язык — русский. «Журнал сеансов» — это запись вашей работы, которую программа отправляет разработчику; выключите, если не хотите делиться. Разрешение на запись — только в рабочей папке. Остальные настройки и права — в продолжении.</p>
+  </div>
+</div>
+  </section>
+
+  <section class="pack-section" id="pervoe-delo">
+    <div class="sec-tag">06 · Первое дело</div>
+    <h2>Первое дело за полчаса</h2>
+
+<p>Тридцать минут — и вы уже знаете, подходит вам этот инструмент или нет. Не читайте дальше, пока не сделаете: без этого файл остаётся обещанием.</p>
+
+<h3>Шаг первый, 10 минут: пусть агент прочитает папку</h3>
+<p>В программе нажмите «Новый чат» — это просто окно для новой задачи, а не переписка. Выберите рабочую папку — копию, не оригинал. Вставьте задачу:</p>
+<div class="prompt-block">
+  <pre><code id="prompt-13">Изучи эту папку: что это за проект, из каких частей он состоит и что лежит в каждой части. Ничего не меняй. Ответь списком на русском.</code></pre>
+</div>
+<p><strong>Проверка, три пункта «да/нет»:</strong> агент назвал файлы, которые действительно есть в папке; в ответе есть структура, а не общие слова; он ничего не изменил.</p>
+
+<h3>Шаг второй, 20 минут: сводка с тремя цифрами</h3>
+<p>Возьмите свою выгрузку за прошлый месяц — продажи, заказы, что есть под рукой. Попросите сводку:</p>
+<div class="prompt-block">
+  <pre><code id="prompt-14">Возьми файл за прошлый месяц. Посчитай выручку, число заказов и средний чек. Покажи, с какого листа и каких строк взята каждая цифра. Ничего не меняй в исходнике.</code></pre>
+</div>
+<p><strong>Проверка:</strong> три цифры совпали с исходником; указан период; понятно, откуда взято каждое число.</p>
+
+<div class="callout callout--info">
+  <span class="icon">i</span>
+  <div class="body">
+    <span class="label">Если не получилось</span>
+    <p><strong>Агент пишет, что не видит файлов.</strong> Выбрана не та папка: проверьте путь в шапке чата.</p>
+    <p><strong>Цифры не сходятся.</strong> Он взял не тот лист или не тот месяц: попросите назвать лист и строки — и сверьте сами.</p>
+    <p><strong>Ответ общий, без чисел.</strong> Задача сформулирована расплывчато: назовите файл, период и три конкретные цифры.</p>
+  </div>
+</div>
+
+<p><strong>Где это повторится:</strong> разбор папки — первый шаг любого дела, сводка из файла — самый частый заказ предпринимателя агенту. Дальше на этом же приёме строятся отчёты, письма, проверки сайта.</p>
+  </section>
+
+  <section class="pack-section" id="pravila">
+    <div class="sec-tag">07 · Правила</div>
+    <h2>Три правила, чтобы не навредить</h2>
+
+<p>Права доступа, «песочница» (агенту разрешена только ваша папка) и то, что нельзя откатить, разобраны в продолжении. Здесь минимум, без которого не стоит начинать.</p>
+
+<ul>
+  <li>Работаю на копии папки, оригинал не трогаю.</li>
+  <li>Сначала прошу показать план, потом разрешаю запись.</li>
+  <li>Ключ отдельный, баланс небольшой, лимит на день поставлен.</li>
+</ul>
+
+<h3>Почему именно так</h3>
+<ul>
+  <li><strong>Копия.</strong> Агент может удалить или переписать файл, и отменить это нельзя. Копия стоит минуту, восстановление — вечер.</li>
+  <li><strong>План до записи.</strong> Попросите: «Покажи, какие файлы поменяешь и как проверим, что не сломалось». Утвердили — тогда разрешайте.</li>
+  <li><strong>Свой ключ и лимит.</strong> Ключ от основного аккаунта в агенте — это доступ к балансу. Отдельный ключ с лимитом ограничивает цену ошибки.</li>
+</ul>
+  </section>
+
+
+  <footer>Бесплатный разбор. Обновлено 1 декабря 2026.</footer>
+</main>
+</div>
+<a class="to-top" href="#top" aria-label="Наверх" title="Наверх">&#8593;</a>
+</body>
+</html>
