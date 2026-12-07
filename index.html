@@ -147,6 +147,53 @@ ul.dela-chats-list li { font-size: 16px; margin: 0 0 2px; }
   .content { padding-top: 70px; }
 }
 </style>
+<style id="site-menu-css">
+  .layout { max-width: 1180px; margin: 0 auto; display: flex; gap: 44px; padding: 0 20px; }
+  .content { flex: 1 1 auto; min-width: 0; max-width: 780px; padding: 28px 0 90px; }
+  .toc { width: 260px; flex: 0 0 260px; position: sticky; top: 0; align-self: flex-start;
+    max-height: 100vh; overflow: auto; padding: 28px 0; }
+  .toc h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: #6e6e73; margin: 0 0 12px; }
+  .toc a { display: block; padding: 6px 8px; color: #6e6e73; text-decoration: none;
+    border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; }
+  .toc a:hover { color: #1d1d1f; background: #f6f6f7; }
+  .toc a.page { color: #1d1d1f; font-weight: 600; }
+  .toc a.page.active { border-left: 2px solid #1d1d1f; }
+  .toc .toc-sub { margin: 2px 0 10px 10px; border-left: 1px solid #e3e3e6; }
+  .toc .toc-sub a { font-size: 13px; padding: 3px 10px; }
+  .toc-group { margin: 2px 0 10px; }
+  .toc-group > summary { list-style: none; cursor: pointer; display: flex; align-items: center;
+    gap: 6px; padding: 6px 8px; color: #1d1d1f; font-weight: 600; font-size: 14px; }
+  .toc-group > summary::-webkit-details-marker { display: none; }
+  .toc-group > summary .chev { margin-left: auto; font-size: 11px; color: #6e6e73;
+    transform: rotate(-90deg); display: inline-block; }
+  .toc-group[open] > summary .chev { transform: rotate(0deg); }
+  .mobile-bar { display: none; }
+  .burger { display: flex; flex-direction: column; gap: 4px; background: none; border: 0;
+    padding: 6px; cursor: pointer; }
+  .burger span { display: block; width: 22px; height: 2px; background: #1d1d1f; }
+  @media (max-width: 860px) {
+    .mobile-bar { display: flex; align-items: center; gap: 10px; position: fixed; top: 0;
+      left: 0; right: 0; height: 56px; padding: 0 12px; background: #fff;
+      border-bottom: 1px solid #e3e3e6; z-index: 70; }
+    .mobile-bar-title { font-size: 14px; color: #6e6e73; }
+    .layout { display: block; padding: 0 16px; }
+    .content { max-width: none; padding-top: 70px; }
+    .toc { display: none; position: fixed; top: 56px; left: 0; bottom: 0; width: 290px;
+      max-height: none; background: #fff; border-right: 1px solid #e3e3e6; padding: 16px 14px;
+      z-index: 65; overflow: auto; }
+    body.nav-open .toc { display: block; }
+  }
+</style>
+
+
+
+
+
+
+
+
+
 </head>
 <body id="top">
 <header class="mobile-bar">
@@ -158,32 +205,43 @@ ul.dela-chats-list li { font-size: 16px; margin: 0 0 2px; }
 <input type="checkbox" id="navtoggle" class="nav-toggle-input">
 <label class="nav-burger" for="navtoggle" aria-label="Меню"><span></span><span></span><span></span></label>
 <div class="layout">
+<!-- site-menu:start -->
 <nav class="toc">
-  <h2>Содержание</h2>
-  <details class="toc-group">
-    <summary>59 дел DeepSeek Harness <span class="chev">▸</span></summary>
-    <div class="toc-sub">
-      <a href="#dela-video">Видео, фото, звук</a>
-      <a href="#dela-programmy">Программы: поставить, обновить, починить</a>
-      <a href="#dela-raspisanie">Работа по расписанию и без вас</a>
-      <a href="#dela-set">Сеть и устройства</a>
-      <a href="#dela-kompyuter">Компьютер: что грузит и что забито</a>
-      <a href="#dela-kod">Код: если у вас сайт или подрядчик</a>
-      <a href="#dela-publikaciya">Публикация и доступы</a>
-      <a href="#dela-fajly">Файлы и папки</a>
-      <a href="#dela-dokumenty">Документы и таблицы</a>
-    </div>
-  </details>
-  <a href="#likbez">Чат советует, агент делает</a>
-  <a href="#chto-eto">Что значит harness</a>
-  <a href="#chto-daet">Что он умеет</a>
-  <a href="#kogda-ne-stoit">Когда лучше не начинать</a>
-  <a href="#skolko-stoit">Сколько это стоит</a>
-  <a href="#ustanovka">Установка: где скачать и как поставить</a>
-  <a href="#pervoe-delo">Первое дело за полчаса</a>
-  <a href="#pravila">Три правила, чтобы не навредить</a>
+<h2>Содержание</h2>
+<a class="page active" href="#top" aria-current="page">Главная</a>
+<a class="page" href="nastroyka-harness.html">Настройка Harness</a>
+<a class="page" href="kak-pisat-teksty.html">Как писать тексты</a>
+<details class="toc-group"><summary>59 дел DeepSeek Harness <span class="chev">▸</span></summary><div class="toc-sub">
+<a href="#dela-video">Видео, фото, звук</a>
+<a href="#dela-programmy">Программы: поставить, обновить, починить</a>
+<a href="#dela-raspisanie">Работа по расписанию и без вас</a>
+<a href="#dela-set">Сеть и устройства</a>
+<a href="#dela-kompyuter">Компьютер: что грузит и что забито</a>
+<a href="#dela-kod">Код: если у вас сайт или подрядчик</a>
+<a href="#dela-publikaciya">Публикация и доступы</a>
+<a href="#dela-fajly">Файлы и папки</a>
+<a href="#dela-dokumenty">Документы и таблицы</a>
+</div></details>
+<a href="#likbez">Чат советует, агент делает</a>
+<a href="#chto-eto">Что значит harness</a>
+<a href="#chto-daet">Что он умеет</a>
+<a href="#kogda-ne-stoit">Когда лучше не начинать</a>
+<a href="#skolko-stoit">Сколько это стоит</a>
+<a href="#ustanovka">Установка: где скачать и как поставить</a>
+<a href="#pervoe-delo">Первое дело за полчаса</a>
+<a href="#pravila">Три правила, чтобы не навредить</a>
 </nav>
+<!-- site-menu:end -->
+
+
+
+
+
+
+
 <main class="content">
+
+
   <header class="hero">
     <div class="tag-pill">Бесплатный разбор</div>
     <h1>Ваш первый ИИ-сотрудник — DeepSeek Harness</h1>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как писать тексты с помощью агентов</title>
+<style>
+  :root { --ink:#1d1d1f; --muted:#6e6e73; --line:#e3e3e6; --bg:#ffffff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height:1.6; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 48px 20px 72px; }
+  h1 { font-size: 34px; line-height:1.2; margin: 0 0 14px; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 32px; }
+  h2 { font-size: 22px; margin: 40px 0 12px; }
+  p { margin: 0 0 14px; }
+  table { width:100%; border-collapse: collapse; margin: 12px 0 8px; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align:left; vertical-align:top; }
+  th { background:#fafafa; font-weight:600; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 14px; }
+  ol { padding-left: 22px; }
+  ol li { margin: 0 0 8px; }
+  .rule { background:#fafafa; border-left: 3px solid #1d1d1f; padding: 14px 16px; margin: 18px 0; }
+  .prompt { margin-top: 36px; }
+  textarea { width:100%; min-height: 300px; padding: 16px; font-family: Consolas, "Courier New", monospace;
+    font-size: 14px; line-height:1.5; border: 1px solid var(--line); border-radius: 10px; resize: vertical;
+    background:#fafafa; color: var(--ink); }
+  button { margin-top: 12px; padding: 12px 20px; font-size: 16px; cursor: pointer;
+    background: var(--ink); color: #fff; border: 0; border-radius: 8px; }
+  button:active { transform: translateY(1px); }
+  .hint { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 14px; }
+
+  .qr-row { display: flex; gap: 24px; flex-wrap: wrap; margin: 14px 0 12px; }
+  .qr-row figure { margin: 0; width: 150px; }
+  .qr-row img { width: 150px; height: auto; display: block; }
+  .qr-row figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+  .qr-row .hint { font-size: 12px; }
+  .author { font-size: 14px; margin: 0 0 10px; }
+  .links { font-size: 14px; margin: 8px 0 0; }
+  .links a { color: var(--ink); }
+
+</style>
+<style id="site-menu-css">
+  .layout { max-width: 1180px; margin: 0 auto; display: flex; gap: 44px; padding: 0 20px; }
+  .content { flex: 1 1 auto; min-width: 0; max-width: 780px; padding: 28px 0 90px; }
+  .toc { width: 260px; flex: 0 0 260px; position: sticky; top: 0; align-self: flex-start;
+    max-height: 100vh; overflow: auto; padding: 28px 0; }
+  .toc h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    color: #6e6e73; margin: 0 0 12px; }
+  .toc a { display: block; padding: 6px 8px; color: #6e6e73; text-decoration: none;
+    border-left: 2px solid transparent; font-size: 14px; line-height: 1.35; }
+  .toc a:hover { color: #1d1d1f; background: #f6f6f7; }
+  .toc a.page { color: #1d1d1f; font-weight: 600; }
+  .toc a.page.active { border-left: 2px solid #1d1d1f; }
+  .toc .toc-sub { margin: 2px 0 10px 10px; border-left: 1px solid #e3e3e6; }
+  .toc .toc-sub a { font-size: 13px; padding: 3px 10px; }
+  .toc-group { margin: 2px 0 10px; }
+  .toc-group > summary { list-style: none; cursor: pointer; display: flex; align-items: center;
+    gap: 6px; padding: 6px 8px; color: #1d1d1f; font-weight: 600; font-size: 14px; }
+  .toc-group > summary::-webkit-details-marker { display: none; }
+  .toc-group > summary .chev { margin-left: auto; font-size: 11px; color: #6e6e73;
+    transform: rotate(-90deg); display: inline-block; }
+  .toc-group[open] > summary .chev { transform: rotate(0deg); }
+  .mobile-bar { display: none; }
+  .burger { display: flex; flex-direction: column; gap: 4px; background: none; border: 0;
+    padding: 6px; cursor: pointer; }
+  .burger span { display: block; width: 22px; height: 2px; background: #1d1d1f; }
+  @media (max-width: 860px) {
+    .mobile-bar { display: flex; align-items: center; gap: 10px; position: fixed; top: 0;
+      left: 0; right: 0; height: 56px; padding: 0 12px; background: #fff;
+      border-bottom: 1px solid #e3e3e6; z-index: 70; }
+    .mobile-bar-title { font-size: 14px; color: #6e6e73; }
+    .layout { display: block; padding: 0 16px; }
+    .content { max-width: none; padding-top: 70px; }
+    .toc { display: none; position: fixed; top: 56px; left: 0; bottom: 0; width: 290px;
+      max-height: none; background: #fff; border-right: 1px solid #e3e3e6; padding: 16px 14px;
+      z-index: 65; overflow: auto; }
+    body.nav-open .toc { display: block; }
+  }
+</style>
+
+
+
+
+
+
+
+
+</head>
+<body id="top">
+<header class="mobile-bar">
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="mobile-bar-title">Содержание</span>
+</header>
+<div class="layout">
+<!-- site-menu:start -->
+<nav class="toc">
+<h2>Содержание</h2>
+<a class="page" href="index.html">Главная</a>
+<a class="page" href="nastroyka-harness.html">Настройка Harness</a>
+<a class="page active" href="#top" aria-current="page">Как писать тексты</a>
+<details class="toc-group"><summary>59 дел DeepSeek Harness <span class="chev">▸</span></summary><div class="toc-sub">
+<a href="index.html#dela-video">Видео, фото, звук</a>
+<a href="index.html#dela-programmy">Программы: поставить, обновить, починить</a>
+<a href="index.html#dela-raspisanie">Работа по расписанию и без вас</a>
+<a href="index.html#dela-set">Сеть и устройства</a>
+<a href="index.html#dela-kompyuter">Компьютер: что грузит и что забито</a>
+<a href="index.html#dela-kod">Код: если у вас сайт или подрядчик</a>
+<a href="index.html#dela-publikaciya">Публикация и доступы</a>
+<a href="index.html#dela-fajly">Файлы и папки</a>
+<a href="index.html#dela-dokumenty">Документы и таблицы</a>
+</div></details>
+<a href="index.html#likbez">Чат советует, агент делает</a>
+<a href="index.html#chto-eto">Что значит harness</a>
+<a href="index.html#chto-daet">Что он умеет</a>
+<a href="index.html#kogda-ne-stoit">Когда лучше не начинать</a>
+<a href="index.html#skolko-stoit">Сколько это стоит</a>
+<a href="index.html#ustanovka">Установка: где скачать и как поставить</a>
+<a href="index.html#pervoe-delo">Первое дело за полчаса</a>
+<a href="index.html#pravila">Три правила, чтобы не навредить</a>
+</nav>
+<!-- site-menu:end -->
+
+  <main class="content">
+
+    <h1>Как писать тексты с помощью агентов</h1>
+    <p class="lead">Голос автора нельзя написать в одном промпте. Его собирают: примеры, правила,
+    навыки, дневник правок. Здесь весь наш опыт, без привязки к конкретным людям.</p>
+
+    <h2>1. Почему промпт не работает, а навык работает</h2>
+    <p>Промпт живёт до конца разговора. Навык лежит файлом: его читает любой новый чат.</p>
+    <p>Поэтому мы не просим «напиши в моём стиле», а держим три вещи: файл голоса, процедуру письма
+    и проверку перед выдачей.</p>
+
+    <h2>2. Из чего состоит навык письма</h2>
+    <table>
+      <tr><th>Слой</th><th>Где лежит</th><th>Что делает</th></tr>
+      <tr><td>Файл голоса</td><td><code>style-tokens/</code></td><td>как звучит текст: длина фраз, ритм, запреты</td></tr>
+<tr><td>Процедура письма</td><td><code>навык style-writing</code></td><td>шаги от темы до готового файла</td></tr>
+<tr><td>Чистка от машинного</td><td><code>навык humanizer-ru</code></td><td>убрать штампы, канцелярит, ровные списки</td></tr>
+<tr><td>Обучение и продажа</td><td><code>навык объяснения</code></td><td>определение, пример, результат</td></tr>
+<tr><td>Запоминаемость</td><td><code>навык SUCCESs</code></td><td>ядро, разрыв любопытства, конкретика</td></tr>
+<tr><td>Заразительность</td><td><code>навык STEPPS</code></td><td>зачем пересылать, повод, эмоция</td></tr>
+<tr><td>История</td><td><code>навык сюжета</code></td><td>герой, желание, поворот, финал</td></tr>
+<tr><td>Дневник</td><td><code>docs/стиль-дневник.md</code></td><td>правки по одной строке</td></tr>
+    </table>
+
+    <h2>3. Как книга превращается в навык</h2>
+
+    <h3>3.1. Книга попадает в папку</h3>
+    <p>Книга не «загружается в чат» и не живёт в переписке. Она кладётся файлом в папку проекта —
+    например в <code>E:/DeepSeekHarness/books</code>. Подойдёт pdf, epub, docx, fb2 или просто
+    текст. Дальше агент читает файл с диска: не целиком за один раз, а по главам, чтобы не
+    потерять середину.</p>
+    <p>Это важное отличие от обычного чата. В чате книга живёт до конца разговора: закрыли окно —
+    и всё, что вы вытащили, исчезло. В папке книга лежит всегда, и к ней можно вернуться через
+    месяц, через год, с новым вопросом.</p>
+
+    <h3>3.2. Из книги делается выжимка</h3>
+    <p>Первым делом агент пишет выжимку на две-три страницы: главные мысли, приёмы, примеры,
+    что автор запрещает. Выжимка складывается рядом с книгой, чтобы не перечитывать двести
+    страниц ради одной главы.</p>
+    <p>Хорошая выжимка отвечает на четыре вопроса: какая главная мысль, какие приёмы можно
+    применить завтра, какие примеры можно повторить, чего делать нельзя.</p>
+
+    <h3>3.3. Из выжимки собирается навык</h3>
+    <p>Навык — это папка с одним файлом правил. В нём четыре части: когда навык включается,
+    по каким шагам идти, чем проверять результат, что запрещено.</p>
+    <p>Книжные принципы переводятся в действия: не «пишите конкретно», а «в каждом абзаце
+    одна цифра или название, иначе переписывай».</p>
+    <p>Потом навык проверяется на живом тексте: пишете текст, правите его руками, и каждая
+    правка показывает, где правило сработало, а где нет. Слабое правило убирается, рабочее
+    остаётся.</p>
+
+    <h3>3.4. Какие книги дали какие навыки</h3>
+    <p>Книги лежали в папке проекта, и из каждой сначала делался текст: скан распознавали,
+    epub и pdf разбирали, спорные места сверяли глазами. Получался один текстовый файл,
+    по которому уже можно работать.</p>
+    <table>
+      <tr><th>Книга</th><th>Автор</th><th>Навык</th><th>Что взяли</th></tr>
+      <tr><td>Пиши, сокращай</td><td>Максим Ильяхов, Людмила Сарычева</td>
+        <td><code>humanizer-ru</code>, <code>style-writing</code></td>
+        <td>убрать воду и штампы, короткая фраза, действие вместо описания, проверка «что я хочу сказать»</td></tr>
+      <tr><td>Ясно, понятно</td><td>Максим Ильяхов</td><td><code>katodov-teaching-style</code></td>
+        <td>объяснять так, чтобы понял новичок: определение, пример с фразой, результат</td></tr>
+      <tr><td>Made to Stick</td><td>Чип Хиз и Дэн Хиз</td><td><code>text-stickiness</code></td>
+        <td>простая идея, разрыв любопытства, конкретика, проверяемое доказательство, эмоция, история</td></tr>
+      <tr><td>Contagious</td><td>Джона Бергер</td><td><code>contagious-text</code></td>
+        <td>социальная валюта, триггеры, эмоция, публичность, практическая польза, истории</td></tr>
+      <tr><td>Story</td><td>Роберт Макки</td><td><code>story-architecture</code></td>
+        <td>герой и желание, препятствие, поворот, выбор в кризисе, действие в финале</td></tr>
+      <tr><td>Наши тексты и разборы</td><td>—</td><td><code>style-writing</code></td>
+        <td>свой голос: ритм, длина фраз, чем начинать и заканчивать</td></tr>
+      <tr><td>Данные по 95 590 роликам</td><td>—</td><td><code>reels-formula</code></td>
+        <td>широкая тема, хук-приём, история с разбором, узнавание в финале, частота</td></tr>
+    </table>
+    <p>Видно главное: книга даёт принципы, а процедура и проверки дописываются под ваши тексты.
+    Без проверки на живом тексте книга остаётся книгой.</p>
+
+    <h3>3.5. Как это делается по шагам</h3>
+    <ol>
+      <li>Положить книгу файлом в папку <code>books</code>.</li>
+      <li>Попросить выжимку: главные мысли, приёмы, примеры, запреты.</li>
+      <li>Попросить навык: когда включается, шаги, проверка, запреты.</li>
+      <li>Написать по нему текст и поправить руками.</li>
+      <li>Записать правку в дневник: какое правило сработало.</li>
+      <li>Через неделю убрать правила, которые не прижились.</li>
+    </ol>
+
+    <h3>3.6. Промпт для разбора книги</h3>
+    <p>Скопируйте и вставьте в DeepSeek Harness. Он прочитает файл из папки и сделает выжимку.</p>
+    <pre><code>Прочитай книгу E:/DeepSeekHarness/books/название.pdf по главам.
+Сделай выжимку на две страницы: главная мысль, приёмы, примеры, чего автор запрещает.
+Потом собери из выжимки навык: когда включается, шаги, чем проверять, что запрещено.
+Ничего не выдумывай, цитируй только то, что есть в книге.</code></pre>
+
+    <h2>4. Голос автора без имён</h2>
+    <p>Для примера берутся каналы двух авторов: автор А пишет коротко и резко, автор Б —
+    длинными периодами с иронией. Как их зовут, значения не имеет: важно, что из каждого
+    вытащено по десять признаков.</p>
+    <p>Из этих признаков собирается файл голоса: длина фраз, как начинается текст, чем
+    заканчивается, какие слова повторяются, что запрещено.</p>
+    <p>Если брать только одного автора, получается подражание. Если двух — свой голос: берёшь
+    ритм у одного, способ думать у другого.</p>
+
+    <h2>5. Навыки по текстам: что у нас есть</h2>
+    <table>
+      <tr><th>Навык</th><th>Что делает</th></tr>
+      <tr><td><code>style-writing</code></td><td>Процедура авторского текста: тема → черновик → правка → файл.</td></tr>
+<tr><td><code>humanizer-ru</code></td><td>Убирает машинные признаки: «в современном мире», «стоит отметить», ровные тройки.</td></tr>
+<tr><td><code>katodov-teaching-style</code></td><td>Объяснение: сначала «X — это…», потом пример с фразой, потом результат.</td></tr>
+<tr><td><code>text-stickiness</code></td><td>Методика SUCCESs: простая идея, неожиданность, конкретика, доказательство, эмоция, история.</td></tr>
+<tr><td><code>contagious-text</code></td><td>STEPPS: социальная валюта, триггеры, эмоция, публичность, польза, истории.</td></tr>
+<tr><td><code>story-architecture</code></td><td>Сюжет: герой и желание, препятствие, поворот, выбор, действие.</td></tr>
+<tr><td><code>reels-formula</code></td><td>Что залетает в коротком видео: широкая тема, хук, история, узнавание.</td></tr>
+<tr><td><code>katodov-reels</code></td><td>Технология ролика: кадр, надпись, темп, финал.</td></tr>
+<tr><td><code>viral-hooks</code></td><td>Хуки и оценка по рубрике: первые фразы, действия в кадре.</td></tr>
+<tr><td><code>reels-review</code></td><td>Проверка сценария: разнообразие заходов, связки, отсутствие мусора.</td></tr>
+    </table>
+    <p>Все они не существуют по отдельности: текст всегда идёт по цепочке — голос, процедура,
+    проверка.</p>
+
+    <h2>6. Порядок работы над любым текстом</h2>
+    <ol>
+      <li>Собрать корпус: 10–20 своих текстов, которые нравятся, и 5–10 чужих, которые раздражают.</li>
+<li>Разметить: что именно нравится — длина фраз, начало, финал, слова, паузы.</li>
+<li>Написать файл голоса: правила, примеры «так / не так», запреты.</li>
+<li>Написать навык процедуры: шаги, что читать, в каком порядке, чем проверять.</li>
+<li>Добавить чистку от машинного: обязательный шаг перед выдачей.</li>
+<li>Завести дневник: одна строка на правку.</li>
+<li>Раз в неделю сжимать дневник в новые правила и утверждать их.</li>
+    </ol>
+
+    <h2>7. Готовый промпт: собрать свой навык</h2>
+    <p>Скопируйте и вставьте в поле ввода DeepSeek Harness. Дальше он соберёт структуру под ваш голос.</p>
+    <textarea id="prompt" readonly spellcheck="false" style="width:100%;min-height:260px;padding:16px;
+      font-family:Consolas,monospace;font-size:14px;line-height:1.5;border:1px solid #e3e3e6;
+      border-radius:10px;background:#fafafa;">Собери мне навык письма под мой голос.
+
+1. Прочитай три-пять моих текстов, которые мне нравятся. Выпиши: длину фраз, как начинаю,
+   чем заканчиваю, какие слова повторяю, чего избегаю.
+2. Собери из этого файл голоса: правила, примеры «так пишу / так не пишу», чек-лист самопроверки.
+3. Отдельным навыком опиши процедуру: как ты пишешь текст от темы до готового файла.
+4. Добавь обязательный шаг: перед выдачей прогнать текст и убрать машинные обороты.
+5. Заведи дневник правок: после каждой моей правки записывай строку — что поправил и какой вывод.
+6. Раз в неделю собирай дневник в новые правила и показывай мне на утверждение.
+7. Ничего не добавляй в тексты, о чём я не просил.</textarea>
+    <button id="copy" type="button" style="margin-top:12px;padding:12px 20px;font-size:16px;
+      cursor:pointer;background:#1d1d1f;color:#fff;border:0;border-radius:8px;">Скопировать промпт</button>
+    <p id="hint" style="color:#6e6e73;font-size:14px;">Если кнопка не сработала, выделите текст
+    и нажмите Ctrl+C.</p>
+
+    <h2>8. Как навык умнеет</h2>
+    <p>После каждой вашей правки в дневник уходит строка: что поправили и какой вывод.</p>
+    <p>Раз в неделю дневник сжимается в новые правила и показывается на утверждение. Так файл
+    голоса обновляется, а не растёт бесконечно.</p>
+
+    <h2>9. Чего не делать</h2>
+    <p>Не держать правила только в переписке: закроется чат — пропадут правила.</p>
+    <p>Не просить «напиши хорошо»: просить конкретно — короче, без вводных, на «вы», с цифрой в начале.</p>
+    <p>Не копировать одного автора целиком: получится пародия, а не голос.</p>
+
+    <footer>
+      <p class="author">Файл сделал Сергей Кудреватых.</p>
+    </footer>
+  </main>
+</div>
+<script>
+  (function(){
+    var btn = document.getElementById('burger');
+    if (btn) {
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        var open = document.body.classList.toggle('nav-open');
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+    var copy = document.getElementById('copy');
+    var area = document.getElementById('prompt');
+    var hint = document.getElementById('hint');
+    if (copy && area) {
+      copy.addEventListener('click', function () {
+        area.select();
+        area.setSelectionRange(0, area.value.length);
+        var done = false;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(area.value).then(function () {
+            hint.textContent = 'Скопировано.';
+          });
+          done = true;
+        }
+        if (!done) {
+          try { document.execCommand('copy'); hint.textContent = 'Скопировано.'; }
+          catch (err) { hint.textContent = 'Выделите текст и нажмите Ctrl+C.'; }
+        }
+      });
+    }
+  })();
+</script>
+</body>
+</html>
