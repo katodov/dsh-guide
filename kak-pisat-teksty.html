@@ -43,25 +43,6 @@
   .links a { color: var(--ink); }
 
 </style>
-<style id="page-extras-css">
-  .to-top { position: fixed; right: 26px; bottom: 26px; z-index: 50; width: 66px; height: 66px;
-    border-radius: 50%; background: #111; color: #fff; text-decoration: none;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 30px; line-height: 1; border: 1px solid #111;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, .18); }
-  .to-top:hover { background: #333; border-color: #333; }
-  .qr-row { display: flex; gap: 28px; flex-wrap: wrap; margin: 6px 0 14px; }
-  .qr-row figure { margin: 0; width: 150px; }
-  .qr-row img { width: 150px; height: auto; display: block; }
-  .qr-row figcaption { font-size: 13px; color: #6e6e73; margin-top: 6px; }
-  .qr-row .hint { font-size: 12px; }
-  .author { font-size: 14px; margin: 0 0 10px; }
-  .links { font-size: 14px; margin: 8px 0 0; }
-  .links a { color: #1d1d1f; }
-  @media (max-width: 720px) {
-    .to-top { right: 14px; bottom: 14px; width: 58px; height: 58px; font-size: 26px; }
-  }
-</style>
 <style id="site-menu-css">
   .layout { max-width: 1180px; margin: 0 auto; display: flex; gap: 44px; padding: 0 20px; }
   .content { flex: 1 1 auto; min-width: 0; max-width: 780px; padding: 28px 0 90px; }
@@ -106,6 +87,32 @@
 
 
 
+<style id="page-extras-css">
+  .to-top { position: fixed; right: 26px; bottom: 26px; z-index: 50; width: 66px; height: 66px;
+    border-radius: 50%; background: #111; color: #fff; text-decoration: none;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; line-height: 1; border: 1px solid #111;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .18); }
+  .to-top:hover { background: #333; border-color: #333; }
+  .qr-row { display: flex; gap: 28px; flex-wrap: wrap; margin: 6px 0 14px; }
+  .qr-row figure { margin: 0; width: 150px; }
+  .qr-row img { width: 150px; height: auto; display: block; }
+  .qr-row figcaption { font-size: 13px; color: #6e6e73; margin-top: 6px; }
+  .qr-row .hint { font-size: 12px; }
+  .author { font-size: 14px; margin: 0 0 10px; }
+  .links { font-size: 14px; margin: 8px 0 0; }
+  .links a { color: #1d1d1f; }
+  @media (max-width: 720px) {
+    .to-top { right: 14px; bottom: 14px; width: 58px; height: 58px; font-size: 26px; }
+  }
+</style>
+
+
+
+
+
+
+
 
 
 </head>
@@ -122,6 +129,7 @@
 <h2>Содержание</h2>
 <a class="page" href="index.html">Главная</a>
 <a class="page" href="nastroyka-harness.html">Настройка Harness</a>
+<a class="page" href="prilozhenie-montazh.html">Приложения для монтажа видео</a>
 <a class="page active" href="#top" aria-current="page">Как писать тексты</a>
 <details class="toc-group"><summary>59 дел DeepSeek Harness <span class="chev">▸</span></summary><div class="toc-sub">
 <a href="index.html#dela-video">Видео, фото, звук</a>
@@ -144,6 +152,12 @@
 <a href="index.html#pravila">Три правила, чтобы не навредить</a>
 </nav>
 <!-- site-menu:end -->
+
+
+
+
+
+
 
   <main class="content">
 
@@ -263,6 +277,11 @@
     </table>
     <p>Все они не существуют по отдельности: текст всегда идёт по цепочке — голос, процедура,
     проверка.</p>
+
+    <p><strong>Проверка от машинного письма — всегда первая.</strong> Каким бы ни был текст —
+    сценарий ролика, сторис, описание поста, текст на сайт, документ — он идёт через навык
+    <code>humanizer-ru</code> первым шагом, до всех остальных навыков. Нет текста, к которому
+    это не относится.</p>
 
     <h2>6. Порядок работы над любым текстом</h2>
     <ol>
