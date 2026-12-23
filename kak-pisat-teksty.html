@@ -87,6 +87,10 @@
 
 
 
+
+
+
+
 <style id="page-extras-css">
   .to-top { position: fixed; right: 26px; bottom: 26px; z-index: 50; width: 66px; height: 66px;
     border-radius: 50%; background: #111; color: #fff; text-decoration: none;
@@ -115,6 +119,84 @@
 
 
 
+
+<style id="demo-themes">
+:root, html[data-theme="a"] {
+  --page-bg:#FAF6EF; --card-bg:#FFFCF7; --card-open:#FFFFFF; --ink-strong:#2A211B;
+  --accent:#A8502F; --accent-soft:#F4E3DA; --accent-soft2:#E8CFC2; --accent-deep:#7C3A21;
+  --hero-bg:linear-gradient(135deg,#FBF1E4 0%,#F6E7D8 100%); --line-acc:#EADFD2; --quiz-bg:#FFF7EE;
+}
+
+
+html, body { background: var(--page-bg) !important; }
+body { color: var(--ink-strong); padding-bottom: 96px; }
+.hero { background: var(--hero-bg); border-radius: 20px; padding: 30px 28px 26px; margin: 0 0 8px; }
+.hero h1 { color: var(--ink-strong); }
+.hero .tag-pill { color: var(--accent); font-weight: 700; }
+.meta-row { border-top-color: var(--line-acc); }
+h2 { color: var(--ink-strong); }
+section.pack-section { border-bottom: 0; padding: 0; }
+.content a { color: var(--accent-deep); }
+.toc a:hover { background: var(--accent-soft); }
+
+details.sec { border: 1px solid var(--line-acc); border-radius: 18px; background: var(--card-bg);
+  margin: 14px 0; padding: 0 20px; }
+details.sec > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 12px;
+  padding: 18px 0; }
+details.sec > summary::-webkit-details-marker { display: none; }
+details.sec > summary h2 { margin: 0; font-size: 23px; line-height: 1.25; }
+details.sec > summary .sec-tag { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 6px; }
+details.sec > summary .sign, details.acc > summary .sign { margin-left: auto; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--accent-soft); color: var(--accent-deep); display: grid; place-items: center;
+  font-size: 20px; font-weight: 700; line-height: 1; flex: 0 0 30px; }
+details.sec > summary .sign::before, details.acc > summary .sign::before { content: "+"; }
+details.sec[open] > summary .sign::before, details.acc[open] > summary .sign::before { content: "−"; }
+details.sec[open] { background: var(--card-open); box-shadow: 0 8px 22px rgba(20,20,20,.06); }
+details.sec > .sec-body { padding-bottom: 4px; }
+
+details.acc { border: 1px solid var(--line-acc); border-radius: 14px; background: var(--card-bg);
+  margin: 10px 0; padding: 0 16px; }
+details.acc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
+  padding: 13px 0; font-size: 17px; font-weight: 650; color: var(--ink-strong); }
+details.acc > summary::-webkit-details-marker { display: none; }
+details.acc .acc-count { font-size: 13px; font-weight: 500; color: var(--accent-deep);
+  background: var(--accent-soft); border-radius: 20px; padding: 2px 10px; white-space: nowrap; }
+details.acc[open] { background: var(--card-open); }
+details.acc ul.dela { margin: 0 0 16px; padding-left: 20px; }
+details.acc h3 { margin: 0; }
+
+details.quiz { border: 2px solid var(--accent); border-radius: 18px;
+  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--quiz-bg) 130px);
+  box-shadow: 0 10px 26px rgba(0,0,0,.07); margin: 26px 0; padding: 0 20px 14px; }
+details.quiz > summary { list-style: none; cursor: pointer; padding: 16px 0 12px; font-size: 19px;
+  font-weight: 700; color: var(--accent-deep); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+details.quiz > summary::-webkit-details-marker { display: none; }
+details.quiz .quiz-badge { background: var(--accent); color: #fff; border-radius: 999px; padding: 3px 10px;
+  font-size: 11px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
+details.quiz > summary .sign { margin-left: auto; width: 28px; height: 28px; border-radius: 50%;
+  background: #fff; color: var(--accent-deep); display: grid; place-items: center; font-size: 18px;
+  font-weight: 700; border: 1px solid var(--accent-soft2); }
+details.quiz > summary .sign::before { content: "+"; }
+details.quiz[open] > summary .sign::before { content: "−"; }
+.quiz-lead { font-size: 14px; color: var(--muted); margin: 0 0 6px; }
+.q { margin: 18px 0; }
+.q .qt { font-weight: 600; margin: 0 0 10px; }
+.opt { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 12px 15px;
+  border-radius: 12px; border: 1px solid var(--line-acc); background: #fff; cursor: pointer;
+  font: inherit; color: inherit; }
+.opt:hover { border-color: var(--accent); }
+.opt.ok { border-color: #1F8A4C; background: #EAF7EF; color: #14532D; font-weight: 600; }
+.opt.bad { border-color: #C0392B; background: #FDECEA; color: #7F1D1D; }
+.opt.ok::before { content: "✓ "; }
+.opt.bad::before { content: "✕ "; }
+.opt:disabled { cursor: default; opacity: 1; }
+.hint { display: none; margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.hint.show { display: block; }
+.score { font-weight: 700; color: var(--accent-deep); margin: 4px 0 10px; font-size: 15px; }
+
+.dela-head { background: var(--card-bg); border: 1px solid var(--line-acc); border-radius: 14px; padding: 12px 16px; }
+
+</style>
 </head>
 <body id="top">
 <header class="mobile-bar">
@@ -152,6 +234,10 @@
 <a href="index.html#pravila">Три правила, чтобы не навредить</a>
 </nav>
 <!-- site-menu:end -->
+
+
+
+
 
 
 
@@ -384,5 +470,182 @@
   })();
 </script>
   <a class="to-top" href="#top" aria-label="Наверх" title="Наверх">&#8593;</a>
+
+<script id="demo-behavior">
+(function () {
+  document.documentElement.setAttribute('data-theme', 'a');
+  var content = document.querySelector('main.content, .content');
+  if (!content) return;
+
+  function wrapFrom(startNode, untilTags, cls, summaryInner) {
+    var nodes = [];
+    var n = startNode;
+    while (n) {
+      n = n.nextSibling;
+      if (!n) break;
+      if (n.nodeType === 1 && untilTags.indexOf(n.tagName) !== -1) break;
+      nodes.push(n);
+    }
+    var box = document.createElement('details');
+    box.className = cls;
+    if (startNode.id) box.id = startNode.id;
+    var sum = document.createElement('summary');
+    sum.innerHTML = summaryInner;
+    var sign = document.createElement('span');
+    sign.className = 'sign';
+    sum.appendChild(sign);
+    box.appendChild(sum);
+    startNode.parentNode.insertBefore(box, startNode.nextSibling);
+    var body = document.createElement('div');
+    body.className = 'sec-body';
+    nodes.forEach(function (x) { body.appendChild(x); });
+    box.appendChild(body);
+    startNode.remove();
+    return box;
+  }
+
+  // Шаг 1: на каждой странице прячем содержимое под h2 в раскрывашки
+  var blocks = Array.prototype.slice.call(content.children);
+  blocks.forEach(function (el) {
+    if (el.tagName === 'HEADER') return;
+    if (el.tagName === 'SECTION' && el.querySelector('h2')) {
+      var h2 = el.querySelector('h2');
+      var tag = el.querySelector('.sec-tag');
+      var keepId = h2.id;
+      var inner = (tag ? '<span class="sec-tag">' + tag.textContent.trim() + '</span>' : '') +
+        '<h2>' + h2.textContent.trim() + '</h2>';
+      // вложенные категории по h3 — внутри блока
+      var hs = Array.prototype.slice.call(el.querySelectorAll('h3'));
+      hs.forEach(function (h) {
+        if (h.closest('details.acc')) return;
+        var nodes = [];
+        var node = h.nextSibling;
+        while (node && !(node.nodeType === 1 && (node.tagName === 'H3' || node.tagName === 'H2'))) {
+          nodes.push(node); node = node.nextSibling;
+        }
+        var acc = document.createElement('details');
+        acc.className = 'acc';
+        if (h.id) acc.id = h.id;
+        var s = document.createElement('summary');
+        var t = document.createElement('span');
+        t.textContent = h.textContent.trim().replace(/^\d+\.\s*/, '');
+        s.appendChild(t);
+        var cnt = nodes.reduce(function (n, x) { return n + (x.nodeType === 1 && x.tagName === 'UL' ? x.children.length : 0); }, 0);
+        if (cnt) {
+          var badge = document.createElement('span'); badge.className = 'acc-count';
+          badge.textContent = cnt + ' дел'; s.appendChild(badge);
+        }
+        var sg = document.createElement('span'); sg.className = 'sign'; s.appendChild(sg);
+        acc.appendChild(s);
+        h.replaceWith(acc);
+        nodes.forEach(function (x) { acc.appendChild(x); });
+      });
+      var box = wrapFrom(h2, ['H2'], 'sec', inner);
+      if (keepId) box.id = keepId;
+    } else if (el.tagName === 'H2') {
+      var hId = el.id;
+      var box2 = wrapFrom(el, ['H2'], 'sec', '<h2>' + el.textContent.trim() + '</h2>');
+      if (box2 && hId) box2.id = hId;
+    }
+  });
+
+  // Шаг 2: на внутренних страницах h3 идут прямо в потоке — прячем их группы
+  Array.prototype.slice.call(content.querySelectorAll('h3')).forEach(function (h) {
+    if (h.closest('details.acc')) return;
+    if (!h.parentNode) return;
+    var nodes = [];
+    var node = h.nextSibling;
+    while (node && !(node.nodeType === 1 && (node.tagName === 'H3' || node.tagName === 'H2'))) { nodes.push(node); node = node.nextSibling; }
+    var acc = document.createElement('details'); acc.className = 'acc';
+    if (h.id) acc.id = h.id;
+    var s = document.createElement('summary');
+    var t = document.createElement('span'); t.textContent = h.textContent.trim();
+    s.appendChild(t); var sg = document.createElement('span'); sg.className = 'sign'; s.appendChild(sg);
+    acc.appendChild(s); h.replaceWith(acc); nodes.forEach(function (x) { acc.appendChild(x); });
+  });
+
+  // Шаг 3: проверка себя
+  var Q = {"main":"\n<details class=\"quiz\">\n  <summary><span class=\"quiz-badge\">Проверка</span> Проверьте себя<span class=\"sign\"></span></summary>\n  <p class=\"quiz-lead\">Нажмите на ответ: правильный загорится зелёным, неправильный красным.</p>\n  \n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">1. Чем агент отличается от чата?</p>\n    <button class=\"opt\" data-k=\"a\">Он только отвечает текстом</button><button class=\"opt\" data-k=\"b\">Он сам выполняет действия на вашем компьютере</button><button class=\"opt\" data-k=\"c\">Он работает только с сайтами</button>\n    <p class=\"hint\">Верно: b. Чат подсказывает, агент открывает папку, собирает файл и показывает результат.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">2. За что вы платите, когда агент работает?</p>\n    <button class=\"opt\" data-k=\"a\">За подписку по месяцам</button><button class=\"opt\" data-k=\"b\">За израсходованные токены</button><button class=\"opt\" data-k=\"c\">За каждую установку программы</button>\n    <p class=\"hint\">Верно: b. У DeepSeek Harness оплата за расход, а не фиксированная подписка.</p>\n  </div>\n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">3. Что агент сделает с папкой записей?</p>\n    <button class=\"opt\" data-k=\"a\">Расшифрует каждую в .txt и .srt и положит рядом</button><button class=\"opt\" data-k=\"b\">Отправит записи в интернет</button><button class=\"opt\" data-k=\"c\">Удалит записи после прослушивания</button>\n    <p class=\"hint\">Верно: a. Распознавание идёт на вашем компьютере, рядом с каждым файлом появляются .txt и .srt.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">4. Кто подтверждает права администратора при установке программы?</p>\n    <button class=\"opt\" data-k=\"a\">Никто, агент обходится без них</button><button class=\"opt\" data-k=\"b\">Вы, в окне Windows</button><button class=\"opt\" data-k=\"c\">Провайдер модели</button>\n    <p class=\"hint\">Верно: b. Агент ставит и проверяет, но опасное действие подтверждает человек.</p>\n  </div>\n  <p class=\"score\">Верно: <span class=\"ok-count\">0</span> из 4</p>\n</details>","mainEnd":"\n<details class=\"quiz\">\n  <summary><span class=\"quiz-badge\">Проверка</span> Проверьте себя<span class=\"sign\"></span></summary>\n  <p class=\"quiz-lead\">Нажмите на ответ: правильный загорится зелёным, неправильный красным.</p>\n  \n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">1. Где скачивают DeepSeek Harness?</p>\n    <button class=\"opt\" data-k=\"a\">С официального сайта на странице загрузки</button><button class=\"opt\" data-k=\"b\">Из случайного архива в Telegram</button><button class=\"opt\" data-k=\"c\">Из App Store</button>\n    <p class=\"hint\">Верно: a. Ставим только сборку с официального сайта.</p>\n  </div>\n  <div class=\"q\" data-answer=\"c\">\n    <p class=\"qt\">2. Когда агент спрашивает разрешение?</p>\n    <button class=\"opt\" data-k=\"a\">Всегда, на каждое действие</button><button class=\"opt\" data-k=\"b\">Никогда, если вы разрешили папку</button><button class=\"opt\" data-k=\"c\">Перед опасными действиями: установка, настройки, выход за папку</button>\n    <p class=\"hint\">Верно: c. Внутри папки проекта агент работает сам, а опасное подтверждаете вы.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">3. Что делать, если агент ошибся?</p>\n    <button class=\"opt\" data-k=\"a\">Удалить всё и начать заново</button><button class=\"opt\" data-k=\"b\">Сказать, что не так, и попросить переделать</button><button class=\"opt\" data-k=\"c\">Закрыть программу</button>\n    <p class=\"hint\">Верно: b. Агент правит то, что уже сделал, если сказать словами, что не так.</p>\n  </div>\n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">4. Сколько стоит сам DeepSeek Harness?</p>\n    <button class=\"opt\" data-k=\"a\">Программа бесплатная, платите за расход токенов</button><button class=\"opt\" data-k=\"b\">Подписка около 2000 рублей в месяц</button><button class=\"opt\" data-k=\"c\">Бесплатно и без расхода</button>\n    <p class=\"hint\">Верно: a. Платите провайдеру модели за токены, а не за программу.</p>\n  </div>\n  <p class=\"score\">Верно: <span class=\"ok-count\">0</span> из 4</p>\n</details>","setup":"\n<details class=\"quiz\">\n  <summary><span class=\"quiz-badge\">Проверка</span> Проверьте себя<span class=\"sign\"></span></summary>\n  <p class=\"quiz-lead\">Нажмите на ответ: правильный загорится зелёным, неправильный красным.</p>\n  \n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">1. Правило «одна инструкция — одно место» — это как?</p>\n    <button class=\"opt\" data-k=\"a\">Одно правило можно копировать в три файла</button><button class=\"opt\" data-k=\"b\">У каждого правила один файл, в других местах только ссылка</button><button class=\"opt\" data-k=\"c\">Все правила лежат в одном большом файле</button>\n    <p class=\"hint\">Верно: b. Дубликат — ошибка: поправите одну копию, вторая останется старой.</p>\n  </div>\n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">2. За что отвечает файл AGENTS.md?</p>\n    <button class=\"opt\" data-k=\"a\">Правила поведения: что делать всегда, что запрещено</button><button class=\"opt\" data-k=\"b\">Готовые тексты для публикации</button><button class=\"opt\" data-k=\"c\">Список установленных программ</button>\n    <p class=\"hint\">Верно: a. AGENTS.md задаёт поведение, STATE.md хранит памятку состояния.</p>\n  </div>\n  <div class=\"q\" data-answer=\"c\">\n    <p class=\"qt\">3. Как понять, что настройка получилась?</p>\n    <button class=\"opt\" data-k=\"a\">Агент ответил «готово»</button><button class=\"opt\" data-k=\"b\">В папке появилось много файлов</button><button class=\"opt\" data-k=\"c\">Новый чат сам читает памятку и не спрашивает то, что уже записано</button>\n    <p class=\"hint\">Верно: c. Проверка практикой: меньше объяснений с вашей стороны — значит, правила работают.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">4. Где живёт памятка состояния?</p>\n    <button class=\"opt\" data-k=\"a\">Прямо в переписке</button><button class=\"opt\" data-k=\"b\">В файле STATE.md рабочей папки</button><button class=\"opt\" data-k=\"c\">В AGENTS.md</button>\n    <p class=\"hint\">Верно: b. STATE.md — памятка состояния, AGENTS.md — правила поведения.</p>\n  </div>\n  <p class=\"score\">Верно: <span class=\"ok-count\">0</span> из 4</p>\n</details>","texts":"\n<details class=\"quiz\">\n  <summary><span class=\"quiz-badge\">Проверка</span> Проверьте себя<span class=\"sign\"></span></summary>\n  <p class=\"quiz-lead\">Нажмите на ответ: правильный загорится зелёным, неправильный красным.</p>\n  \n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">1. Почему навык сильнее промпта?</p>\n    <button class=\"opt\" data-k=\"a\">Он длиннее</button><button class=\"opt\" data-k=\"b\">Он лежит файлом, и его читает любой новый чат</button><button class=\"opt\" data-k=\"c\">Его можно один раз напечатать в чате</button>\n    <p class=\"hint\">Верно: b. Промпт живёт до конца разговора, навык — в папке и подключается сам.</p>\n  </div>\n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">2. Что первым делом делают с книгой?</p>\n    <button class=\"opt\" data-k=\"a\">Кладут файлом в папку books и просят выжимку</button><button class=\"opt\" data-k=\"b\">Вставляют весь текст в чат</button><button class=\"opt\" data-k=\"c\">Загружают в облако</button>\n    <p class=\"hint\">Верно: a. Книга лежит файлом в папке проекта, из неё делают выжимку, из выжимки — навык.</p>\n  </div>\n  <div class=\"q\" data-answer=\"c\">\n    <p class=\"qt\">3. Зачем нужен дневник правок?</p>\n    <button class=\"opt\" data-k=\"a\">Чтобы считать слова</button><button class=\"opt\" data-k=\"b\">Чтобы показывать его заказчику</button><button class=\"opt\" data-k=\"c\">После каждой правки в него уходит вывод, а раз в неделю он сжимается в новые правила</button>\n    <p class=\"hint\">Верно: c. Так стиль умнеет от ваших правок, а не от общих советов.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">4. Где лежит файл голоса автора?</p>\n    <button class=\"opt\" data-k=\"a\">В переписке с агентом</button><button class=\"opt\" data-k=\"b\">В папке проекта, в style-tokens/</button><button class=\"opt\" data-k=\"c\">В облачном хранилище</button>\n    <p class=\"hint\">Верно: b. Файл голоса — это файл в папке проекта, а не текст в чате.</p>\n  </div>\n  <p class=\"score\">Верно: <span class=\"ok-count\">0</span> из 4</p>\n</details>","montage":"\n<details class=\"quiz\">\n  <summary><span class=\"quiz-badge\">Проверка</span> Проверьте себя<span class=\"sign\"></span></summary>\n  <p class=\"quiz-lead\">Нажмите на ответ: правильный загорится зелёным, неправильный красным.</p>\n  \n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">1. Как открывается приложение монтажа?</p>\n    <button class=\"opt\" data-k=\"a\">В браузере по адресу 127.0.0.1:8791</button><button class=\"opt\" data-k=\"b\">Через App Store</button><button class=\"opt\" data-k=\"c\">Только на телефоне</button>\n    <p class=\"hint\">Верно: a. Приложение работает на вашем компьютере, а открывается как обычная страница в браузере.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">2. Из каких частей состоит приложение?</p>\n    <button class=\"opt\" data-k=\"a\">Из одного файла</button><button class=\"opt\" data-k=\"b\">Из страницы, сервера, папки проекта и журнала</button><button class=\"opt\" data-k=\"c\">Из чата и плагина</button>\n    <p class=\"hint\">Верно: b. Страница держит кнопки и плеер, сервер режет и собирает, журнал хранит следы работы.</p>\n  </div>\n  <div class=\"q\" data-answer=\"c\">\n    <p class=\"qt\">3. Что такое гейт перед рендером?</p>\n    <button class=\"opt\" data-k=\"a\">Кнопка «Сохранить»</button><button class=\"opt\" data-k=\"b\">Окно с настройками кадра</button><button class=\"opt\" data-k=\"c\">Проверка перед сборкой файла, которая не даёт собрать ролик с артефактами</button>\n    <p class=\"hint\">Верно: c. Ошибка самодельных приложений — титры вне плана. Гейт отсекает такие артефакты до сборки.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">4. Сколько функций добавляют в приложение за раз?</p>\n    <button class=\"opt\" data-k=\"a\">Все сразу, чтобы быстрее</button><button class=\"opt\" data-k=\"b\">По одной, и каждую заканчивают проверкой</button><button class=\"opt\" data-k=\"c\">Две за раз, чтобы сэкономить время</button>\n    <p class=\"hint\">Верно: b. Шаг за шагом: паузы, потом титры, потом сверка. Так видно, что сломалось.</p>\n  </div>\n  <p class=\"score\">Верно: <span class=\"ok-count\">0</span> из 4</p>\n</details>"};
+  var mid = "\n<details class=\"quiz\">\n  <summary><span class=\"quiz-badge\">Проверка</span> Проверьте себя<span class=\"sign\"></span></summary>\n  <p class=\"quiz-lead\">Нажмите на ответ: правильный загорится зелёным, неправильный красным.</p>\n  \n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">1. Чем агент отличается от чата?</p>\n    <button class=\"opt\" data-k=\"a\">Он только отвечает текстом</button><button class=\"opt\" data-k=\"b\">Он сам выполняет действия на вашем компьютере</button><button class=\"opt\" data-k=\"c\">Он работает только с сайтами</button>\n    <p class=\"hint\">Верно: b. Чат подсказывает, агент открывает папку, собирает файл и показывает результат.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">2. За что вы платите, когда агент работает?</p>\n    <button class=\"opt\" data-k=\"a\">За подписку по месяцам</button><button class=\"opt\" data-k=\"b\">За израсходованные токены</button><button class=\"opt\" data-k=\"c\">За каждую установку программы</button>\n    <p class=\"hint\">Верно: b. У DeepSeek Harness оплата за расход, а не фиксированная подписка.</p>\n  </div>\n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">3. Что агент сделает с папкой записей?</p>\n    <button class=\"opt\" data-k=\"a\">Расшифрует каждую в .txt и .srt и положит рядом</button><button class=\"opt\" data-k=\"b\">Отправит записи в интернет</button><button class=\"opt\" data-k=\"c\">Удалит записи после прослушивания</button>\n    <p class=\"hint\">Верно: a. Распознавание идёт на вашем компьютере, рядом с каждым файлом появляются .txt и .srt.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">4. Кто подтверждает права администратора при установке программы?</p>\n    <button class=\"opt\" data-k=\"a\">Никто, агент обходится без них</button><button class=\"opt\" data-k=\"b\">Вы, в окне Windows</button><button class=\"opt\" data-k=\"c\">Провайдер модели</button>\n    <p class=\"hint\">Верно: b. Агент ставит и проверяет, но опасное действие подтверждает человек.</p>\n  </div>\n  <p class=\"score\">Верно: <span class=\"ok-count\">0</span> из 4</p>\n</details>";
+  var end = "\n<details class=\"quiz\">\n  <summary><span class=\"quiz-badge\">Проверка</span> Проверьте себя<span class=\"sign\"></span></summary>\n  <p class=\"quiz-lead\">Нажмите на ответ: правильный загорится зелёным, неправильный красным.</p>\n  \n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">1. Где скачивают DeepSeek Harness?</p>\n    <button class=\"opt\" data-k=\"a\">С официального сайта на странице загрузки</button><button class=\"opt\" data-k=\"b\">Из случайного архива в Telegram</button><button class=\"opt\" data-k=\"c\">Из App Store</button>\n    <p class=\"hint\">Верно: a. Ставим только сборку с официального сайта.</p>\n  </div>\n  <div class=\"q\" data-answer=\"c\">\n    <p class=\"qt\">2. Когда агент спрашивает разрешение?</p>\n    <button class=\"opt\" data-k=\"a\">Всегда, на каждое действие</button><button class=\"opt\" data-k=\"b\">Никогда, если вы разрешили папку</button><button class=\"opt\" data-k=\"c\">Перед опасными действиями: установка, настройки, выход за папку</button>\n    <p class=\"hint\">Верно: c. Внутри папки проекта агент работает сам, а опасное подтверждаете вы.</p>\n  </div>\n  <div class=\"q\" data-answer=\"b\">\n    <p class=\"qt\">3. Что делать, если агент ошибся?</p>\n    <button class=\"opt\" data-k=\"a\">Удалить всё и начать заново</button><button class=\"opt\" data-k=\"b\">Сказать, что не так, и попросить переделать</button><button class=\"opt\" data-k=\"c\">Закрыть программу</button>\n    <p class=\"hint\">Верно: b. Агент правит то, что уже сделал, если сказать словами, что не так.</p>\n  </div>\n  <div class=\"q\" data-answer=\"a\">\n    <p class=\"qt\">4. Сколько стоит сам DeepSeek Harness?</p>\n    <button class=\"opt\" data-k=\"a\">Программа бесплатная, платите за расход токенов</button><button class=\"opt\" data-k=\"b\">Подписка около 2000 рублей в месяц</button><button class=\"opt\" data-k=\"c\">Бесплатно и без расхода</button>\n    <p class=\"hint\">Верно: a. Платите провайдеру модели за токены, а не за программу.</p>\n  </div>\n  <p class=\"score\">Верно: <span class=\"ok-count\">0</span> из 4</p>\n</details>";
+  var insertAfter = null;
+  if ("texts" === 'main') {
+    var delaBox = document.querySelector('.dela-section');
+    var delaId = document.querySelector('#dela');
+    var target = document.querySelector('details.sec#dela') || document.getElementById('dela');
+    if (target) {
+      target.insertAdjacentHTML('afterend', mid);
+      insertAfter = target.nextElementSibling;
+    }
+    var last = document.querySelectorAll('details.sec');
+    var tail = last.length ? last[last.length - 1] : null;
+    if (tail) tail.insertAdjacentHTML('afterend', end);
+  } else {
+    var all = document.querySelectorAll('details.sec');
+    var lastSec = all.length ? all[all.length - 1] : null;
+    if (lastSec) lastSec.insertAdjacentHTML('afterend', Q.texts);
+  }
+
+  // Шаг 4: поведение тестов
+  document.querySelectorAll('details.quiz').forEach(function (q) {
+    q.addEventListener('click', function (e) {
+      var btn = e.target.closest('.opt');
+      if (!btn || btn.disabled) return;
+      var block = btn.closest('.q');
+      var right = block.getAttribute('data-answer');
+      var chosen = btn.getAttribute('data-k');
+      block.querySelectorAll('.opt').forEach(function (o) { o.disabled = true; });
+      block.querySelector('.hint').classList.add('show');
+      block.querySelectorAll('.opt').forEach(function (o) { if (o.getAttribute('data-k') === right) o.classList.add('ok'); });
+      if (chosen !== right) btn.classList.add('bad');
+      var counter = q.querySelector('.ok-count');
+      if (counter && chosen === right && !btn.dataset.counted) {
+        btn.dataset.counted = '1';
+        counter.textContent = String(Number(counter.textContent) + 1);
+      }
+    });
+  });
+
+  // Шаг 5: меню — только четыре страницы, без подпунктов
+  var toc = document.querySelector('nav.toc');
+  if (toc) {
+    var items = [
+      ['index.html', 'Главная'],
+      ['nastroyka-harness.html', 'Настройка Harness'],
+      ['prilozhenie-montazh.html', 'Приложения для монтажа видео'],
+      ['kak-pisat-teksty.html', 'Как писать тексты']
+    ];
+    var here = (location.pathname.split('/').pop() || 'index.html');
+    var html = '<h2>Содержание</h2>';
+    items.forEach(function (it) {
+      var active = it[0] === here;
+      html += '<a class="page' + (active ? ' active' : '') + '" href="' + it[0] + '"' +
+        (active ? ' aria-current="page"' : '') + '>' + it[1] + '</a>';
+    });
+    toc.innerHTML = html;
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el) return;
+      var d = el.closest ? el.closest('details') : null;
+      while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
+    });
+  });
+
+  function openHash() {
+    if (!location.hash || location.hash.length < 2) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if (!el) return;
+    var d = el.closest ? el.closest('details') : null;
+    while (d) { d.open = true; d = d.parentElement ? d.parentElement.closest('details') : null; }
+  }
+  openHash();
+  window.addEventListener('load', openHash);
+  window.addEventListener('hashchange', openHash);
+  setTimeout(openHash, 300);
+})();
+</script>
 </body>
 </html>
