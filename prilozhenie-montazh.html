@@ -247,9 +247,9 @@ details.quiz[open] > summary .sign::before { content: "−"; }
 }
 .xm-front { left: 0; bottom: 0; width: 100%; height: 100%; }
 .xm-glints { inset: 0; overflow: hidden; }
-.xm-glints-strip { position: absolute; left: 0; top: 0; width: 100%; height: 1600%;
+.xm-glints-strip { position: absolute; left: 0; top: 0; width: 100%; height: 1000%;
   background: url("xmas/glints.png") top center / 100% 100% no-repeat;
-  animation: xm-flash 1.76s steps(16) infinite; }
+  animation: xm-flash 2s steps(10) infinite; }
 @keyframes xm-flash { from { transform: translateY(0); } to { transform: translateY(-100%); } }
 .xm-orn { height: 52%; width: auto; top: 0; transform-origin: 50% 0;
   animation: xm-glow 2.8s ease-in-out infinite; }
@@ -263,6 +263,18 @@ details.quiz[open] > summary .sign::before { content: "−"; }
   0%, 100% { opacity: .25; transform: scale(.75) rotate(0deg); }
   50% { opacity: 1; transform: scale(1.08) rotate(18deg); }
 }
+.xm-snow { top: -10%; width: 1.6%; aspect-ratio: 84 / 92; background: url("xmas/snowflake.png") center / contain no-repeat;
+  animation: xm-fall 9s linear infinite, xm-faint 1.8s ease-in-out infinite alternate; opacity: 0; }
+@keyframes xm-fall { 0% { top: -10%; } 100% { top: 106%; } }
+@keyframes xm-faint { 0% { opacity: .08; } 100% { opacity: .5; } }
+.s1 { left: 12%; width: 1.5%; animation-duration: 9s, 1.7s; animation-delay: 0s, .2s; }
+.s2 { left: 28%; width: 1.2%; animation-duration: 11s, 2.1s; animation-delay: -3s, .9s; }
+.s3 { left: 44%; width: 1.8%; animation-duration: 8s, 1.5s; animation-delay: -5s, 1.4s; }
+.s4 { left: 59%; width: 1.3%; animation-duration: 12s, 2.3s; animation-delay: -1s, .5s; }
+.s5 { left: 73%; width: 1.6%; animation-duration: 9.5s, 1.9s; animation-delay: -7s, 1.1s; }
+.s6 { left: 86%; width: 1.2%; animation-duration: 10.5s, 2s; animation-delay: -4s, .3s; }
+.s7 { left: 37%; width: 1.4%; animation-duration: 12.5s, 2.2s; animation-delay: -9s, 1.6s; }
+.s8 { left: 66%; width: 1.7%; animation-duration: 8.5s, 1.6s; animation-delay: -6s, .7s; }
 .o1 { left: 6.4%; animation-delay: 0s; }
 .o2 { left: 26.9%; animation-delay: .7s; }
 .o3 { left: 48.7%; animation-delay: 1.3s; }
@@ -279,7 +291,7 @@ details.quiz[open] > summary .sign::before { content: "−"; }
 .f9 { left: 66%; top: 66%; width: 3.6%; animation-delay: 2.4s; }
 .f10 { left: 22%; top: 8%; width: 2.8%; animation-delay: 1.9s; }
 @media (prefers-reduced-motion: reduce) {
-  .xm-team, .xm-team .xm-deer, .xm-orn, .xm-flake, .xm-glints-strip { animation: none; }
+  .xm-team, .xm-team .xm-deer, .xm-orn, .xm-flake, .xm-snow, .xm-glints-strip { animation: none; }
 }
 
 </style>
@@ -345,6 +357,14 @@ details.quiz[open] > summary .sign::before { content: "−"; }
     <span class="xm-flake f8"></span>
     <span class="xm-flake f9"></span>
     <span class="xm-flake f10"></span>
+    <span class="xm-snow s1"></span>
+    <span class="xm-snow s2"></span>
+    <span class="xm-snow s3"></span>
+    <span class="xm-snow s4"></span>
+    <span class="xm-snow s5"></span>
+    <span class="xm-snow s6"></span>
+    <span class="xm-snow s7"></span>
+    <span class="xm-snow s8"></span>
   </div>
     
   <h1>Приложения для монтажа видео</h1>
