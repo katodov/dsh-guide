@@ -227,7 +227,7 @@ details.quiz[open] > summary .sign::before { content: "−"; }
 /* Новогодняя плашка над заголовком: ёлки, ветки, игрушки, снежинки, Дед Мороз туда-обратно */
 .xmas-plate { position: relative; width: 100%; aspect-ratio: 39 / 7; overflow: hidden;
   border-radius: 16px; background-color: #F6E7D8;
-  background-image: url("xmas/plate-decor.png"), var(--hero-bg);
+  background-image: url("xmas/plate-decor.png?v=5"), var(--hero-bg);
   background-position: center, center; background-size: 100% 100%, 100% 100%; background-repeat: no-repeat, no-repeat; }
 .xmas-plate > * { position: absolute; pointer-events: none; user-select: none; }
 .content > .xmas-plate { margin: 0 0 16px; }
@@ -248,7 +248,7 @@ details.quiz[open] > summary .sign::before { content: "−"; }
 .xm-front { left: 0; bottom: 0; width: 100%; height: 100%; }
 .xm-glints { inset: 0; overflow: hidden; }
 .xm-glints-strip { position: absolute; left: 0; top: 0; width: 100%; height: 1000%;
-  background: url("xmas/glints.png") top center / 100% 100% no-repeat;
+  background: url("xmas/glints.png?v=5") top center / 100% 100% no-repeat;
   animation: xm-flash 2s steps(10) infinite; }
 @keyframes xm-flash { from { transform: translateY(0); } to { transform: translateY(-100%); } }
 .xm-orn { height: 52%; width: auto; top: 0; transform-origin: 50% 0;
@@ -257,13 +257,13 @@ details.quiz[open] > summary .sign::before { content: "−"; }
   0%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(255, 245, 200, 0)); }
   50% { filter: brightness(1.28) drop-shadow(0 0 6px rgba(255, 245, 200, .95)); }
 }
-.xm-flake { aspect-ratio: 84 / 92; background: url("xmas/snowflake.png") center / contain no-repeat;
+.xm-flake { aspect-ratio: 84 / 92; background: url("xmas/snowflake.png?v=5") center / contain no-repeat;
   animation: xm-twinkle 2.6s ease-in-out infinite; }
 @keyframes xm-twinkle {
   0%, 100% { opacity: .25; transform: scale(.75) rotate(0deg); }
   50% { opacity: 1; transform: scale(1.08) rotate(18deg); }
 }
-.xm-snow { top: -10%; width: 1.6%; aspect-ratio: 84 / 92; background: url("xmas/snowflake.png") center / contain no-repeat;
+.xm-snow { top: -10%; width: 1.6%; aspect-ratio: 84 / 92; background: url("xmas/snowflake.png?v=5") center / contain no-repeat;
   animation: xm-fall 9s linear infinite, xm-faint 1.8s ease-in-out infinite alternate; opacity: 0; }
 @keyframes xm-fall { 0% { top: -10%; } 100% { top: 106%; } }
 @keyframes xm-faint { 0% { opacity: .08; } 100% { opacity: .5; } }
@@ -336,36 +336,36 @@ details.quiz[open] > summary .sign::before { content: "−"; }
 <main class="content" id="top">
   
   <div class="xmas-plate" aria-hidden="true">
-    <div class="xm-team">
-      <img class="xm-sleigh" src="xmas/santa-sleigh.png" alt="">
-      <img class="xm-deer" src="xmas/reindeer.png" alt="">
+      <div class="xm-team">
+        <img class="xm-sleigh" src="xmas/santa-sleigh.png?v=5" alt="">
+        <img class="xm-deer" src="xmas/reindeer.png?v=5" alt="">
+      </div>
+      <img class="xm-front" src="xmas/front-trees.png?v=5" alt="">
+      <div class="xm-glints"><div class="xm-glints-strip"></div></div>
+      <img class="xm-orn o1" src="xmas/orn-red.png?v=5" alt="">
+      <img class="xm-orn o2" src="xmas/orn-gold.png?v=5" alt="">
+      <img class="xm-orn o3" src="xmas/orn-red2.png?v=5" alt="">
+      <img class="xm-orn o4" src="xmas/orn-gold.png?v=5" alt="">
+      <img class="xm-orn o5" src="xmas/orn-red.png?v=5" alt="">
+      <span class="xm-flake f1"></span>
+      <span class="xm-flake f2"></span>
+      <span class="xm-flake f3"></span>
+      <span class="xm-flake f4"></span>
+      <span class="xm-flake f5"></span>
+      <span class="xm-flake f6"></span>
+      <span class="xm-flake f7"></span>
+      <span class="xm-flake f8"></span>
+      <span class="xm-flake f9"></span>
+      <span class="xm-flake f10"></span>
+      <span class="xm-snow s1"></span>
+      <span class="xm-snow s2"></span>
+      <span class="xm-snow s3"></span>
+      <span class="xm-snow s4"></span>
+      <span class="xm-snow s5"></span>
+      <span class="xm-snow s6"></span>
+      <span class="xm-snow s7"></span>
+      <span class="xm-snow s8"></span>
     </div>
-    <img class="xm-front" src="xmas/front-trees.png" alt="">
-    <div class="xm-glints"><div class="xm-glints-strip"></div></div>
-    <img class="xm-orn o1" src="xmas/orn-red.png" alt="">
-    <img class="xm-orn o2" src="xmas/orn-gold.png" alt="">
-    <img class="xm-orn o3" src="xmas/orn-red2.png" alt="">
-    <img class="xm-orn o4" src="xmas/orn-gold.png" alt="">
-    <img class="xm-orn o5" src="xmas/orn-red.png" alt="">
-    <span class="xm-flake f1"></span>
-    <span class="xm-flake f2"></span>
-    <span class="xm-flake f3"></span>
-    <span class="xm-flake f4"></span>
-    <span class="xm-flake f5"></span>
-    <span class="xm-flake f6"></span>
-    <span class="xm-flake f7"></span>
-    <span class="xm-flake f8"></span>
-    <span class="xm-flake f9"></span>
-    <span class="xm-flake f10"></span>
-    <span class="xm-snow s1"></span>
-    <span class="xm-snow s2"></span>
-    <span class="xm-snow s3"></span>
-    <span class="xm-snow s4"></span>
-    <span class="xm-snow s5"></span>
-    <span class="xm-snow s6"></span>
-    <span class="xm-snow s7"></span>
-    <span class="xm-snow s8"></span>
-  </div>
     
   <h1>Приложения для монтажа видео</h1>
   <p class="lead">Как устроено приложение для монтажа, которое мы собрали в DeepSeek Harness,
