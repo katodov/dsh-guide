@@ -65,14 +65,14 @@
     transform: rotate(-90deg); display: inline-block; }
   .toc-group[open] > summary .chev { transform: rotate(0deg); }
   .mobile-bar { display: none; }
-  .burger { display: flex; flex-direction: column; gap: 4px; background: none; border: 0;
-    padding: 6px; cursor: pointer; }
-  .burger span { display: block; width: 22px; height: 2px; background: #1d1d1f; }
+  .burger { display: flex; flex-direction: column; justify-content: center; gap: 4px; background: none;
+    border: 0; padding: 6px; cursor: pointer; }
+  .burger span { display: block; flex: 0 0 auto; width: 22px; height: 2px; background: #1d1d1f; }
   @media (max-width: 860px) {
     .mobile-bar { display: flex; align-items: center; gap: 10px; position: fixed; top: 0;
       left: 0; right: 0; height: 56px; padding: 0 12px; background: #fff;
       border-bottom: 1px solid #e3e3e6; z-index: 70; }
-    .mobile-bar-title { font-size: 14px; color: #6e6e73; }
+    .toc h2 { display: none; }
     .layout { display: block; padding: 0 16px; }
     .content { max-width: none; padding-top: 70px; }
     .toc { display: none; position: fixed; top: 56px; left: 0; bottom: 0; width: 290px;
@@ -273,7 +273,6 @@ details.quiz[open] > summary .sign::before { content: "−"; }
   <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
-  <span class="mobile-bar-title">Содержание</span>
 </header>
 <div class="layout">
 <!-- site-menu:start -->
