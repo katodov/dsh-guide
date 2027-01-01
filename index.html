@@ -910,7 +910,7 @@ details.quiz[open] > summary .sign::before { content: "−"; }
     while (n) {
       n = n.nextSibling;
       if (!n) break;
-      if (n.nodeType === 1 && untilTags.indexOf(n.tagName) !== -1) break;
+      if (n.nodeType === 1 && (untilTags.indexOf(n.tagName) !== -1 || n.tagName === 'FOOTER')) break;
       nodes.push(n);
     }
     var box = document.createElement('details');
@@ -947,7 +947,7 @@ details.quiz[open] > summary .sign::before { content: "−"; }
         if (h.closest('details.acc')) return;
         var nodes = [];
         var node = h.nextSibling;
-        while (node && !(node.nodeType === 1 && (node.tagName === 'H3' || node.tagName === 'H2'))) {
+        while (node && !(node.nodeType === 1 && (node.tagName === 'H3' || node.tagName === 'H2' || node.tagName === 'FOOTER'))) {
           nodes.push(node); node = node.nextSibling;
         }
         var acc = document.createElement('details');
@@ -982,7 +982,7 @@ details.quiz[open] > summary .sign::before { content: "−"; }
     if (!h.parentNode) return;
     var nodes = [];
     var node = h.nextSibling;
-    while (node && !(node.nodeType === 1 && (node.tagName === 'H3' || node.tagName === 'H2'))) { nodes.push(node); node = node.nextSibling; }
+    while (node && !(node.nodeType === 1 && (node.tagName === 'H3' || node.tagName === 'H2' || node.tagName === 'FOOTER'))) { nodes.push(node); node = node.nextSibling; }
     var acc = document.createElement('details'); acc.className = 'acc';
     if (h.id) acc.id = h.id;
     var s = document.createElement('summary');
